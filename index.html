@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Content Engine</title>
+  <meta
+    name="description"
+    content="A Vercel-ready website for building your first real YouTube content database with SQL."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="hero">
+      <nav class="topbar">
+        <div class="brand">
+          <span class="brand-mark"></span>
+          <span>YouTube Content Engine</span>
+        </div>
+        <a class="ghost-link" href="#queries">Jump to Queries</a>
+      </nav>
+
+      <div class="hero-copy">
+        <p class="eyebrow">Build something real</p>
+        <h1>Turn your content ideas into a YouTube database that thinks with you.</h1>
+        <p class="hero-text">
+          This isn't random note-taking. It's a deployable content system that stores your videos,
+          surfaces what performs, and helps you decide what to post next.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#start">Start Building</a>
+          <button class="button button-secondary" id="copySchema" type="button">Copy SQL Schema</button>
+        </div>
+
+        <div class="hero-stats">
+          <article>
+            <strong>1 table</strong>
+            <span>to start building a real content brain</span>
+          </article>
+          <article>
+            <strong>4 query types</strong>
+            <span>to turn performance into strategy</span>
+          </article>
+          <article>
+            <strong>0 framework setup</strong>
+            <span>because Vercel can deploy this as-is</span>
+          </article>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section intro-grid" id="start">
+        <article class="card card-accent">
+          <p class="section-label">Core Idea</p>
+          <h2>Your content brain in digital form.</h2>
+          <p>
+            We're building a database that can answer practical questions fast:
+            which videos win, which topics hit hardest, and what deserves another round.
+          </p>
+        </article>
+
+        <article class="card">
+          <p class="section-label">What SQL unlocks</p>
+          <ul class="clean-list">
+            <li>Track your best-performing videos</li>
+            <li>Compare topics instead of guessing</li>
+            <li>Measure quality attention with engagement rate</li>
+            <li>Filter by upload window to spot momentum</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-label">Step 1</p>
+          <h2>Create your videos table</h2>
+          <p>This is the vault that stores your titles, topics, performance, and timing.</p>
+        </div>
+
+        <article class="code-card">
+          <div class="code-card-top">
+            <span>Schema</span>
+            <button class="mini-button" data-copy-target="schema">Copy</button>
+          </div>
+          <pre><code id="schema">CREATE TABLE videos (
+    id INTEGER PRIMARY KEY,
+    title TEXT,
+    topic TEXT,
+    views INTEGER,
+    likes INTEGER,
+    upload_date DATE
+);</code></pre>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="section-label">Step 2</p>
+          <h2>Feed the database real content data</h2>
+          <p>Once the table exists, you give it memory with structured rows.</p>
+        </div>
+
+        <article class="code-card">
+          <div class="code-card-top">
+            <span>Sample Insert</span>
+            <button class="mini-button" data-copy-target="seed">Copy</button>
+          </div>
+          <pre><code id="seed">INSERT INTO videos (title, topic, views, likes, upload_date)
+VALUES
+('How to Grow on YouTube Fast', 'Growth', 120000, 8000, '2025-01-10'),
+('Top Editing Tricks', 'Editing', 80000, 5000, '2025-01-15'),
+('YouTube Algorithm Secrets', 'Growth', 200000, 15000, '2025-01-20');</code></pre>
+        </article>
+      </section>
+
+      <section class="section" id="queries">
+        <div class="section-heading">
+          <p class="section-label">Step 3</p>
+          <h2>Ask smarter questions</h2>
+          <p>Queries are where a creator turns into a strategist.</p>
+        </div>
+
+        <div class="query-grid">
+          <article class="query-card">
+            <h3>Which videos are popping?</h3>
+            <pre><code>SELECT title, views
+FROM videos
+ORDER BY views DESC;</code></pre>
+            <p>Get a clean ranking of top-performing content.</p>
+          </article>
+
+          <article class="query-card">
+            <h3>Which topic wins?</h3>
+            <pre><code>SELECT topic, AVG(views)
+FROM videos
+GROUP BY topic
+ORDER BY AVG(views) DESC;</code></pre>
+            <p>Find the category worth doubling down on.</p>
+          </article>
+
+          <article class="query-card">
+            <h3>Which videos hold quality attention?</h3>
+            <pre><code>SELECT title, (likes * 1.0 / views) AS engagement_rate
+FROM videos
+ORDER BY engagement_rate DESC;</code></pre>
+            <p>Views matter, but engagement reveals stronger content.</p>
+          </article>
+
+          <article class="query-card">
+            <h3>What's performing recently?</h3>
+            <pre><code>SELECT *
+FROM videos
+WHERE upload_date &gt; '2025-01-15';</code></pre>
+            <p>Filter for momentum and recent traction.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section tools-grid">
+        <article class="card">
+          <p class="section-label">Run It</p>
+          <h2>Use tools that keep the learning curve low.</h2>
+          <ul class="clean-list">
+            <li><strong>SQLite + DBeaver</strong> for the easiest local setup</li>
+            <li><strong>SQLBolt</strong> for quick guided practice</li>
+            <li><strong>DB Fiddle</strong> for testing queries online</li>
+          </ul>
+        </article>
+
+        <article class="card card-dark">
+          <p class="section-label">Real Insight</p>
+          <blockquote>
+            Most creators guess. A database lets you ask what actually works and move from random
+            posting to repeatable strategy.
+          </blockquote>
+        </article>
+      </section>
+
+      <section class="section future-panel">
+        <div class="section-heading">
+          <p class="section-label">Level 2</p>
+          <h2>Where this can go next</h2>
+          <p>Once the foundation is in place, you can widen the engine into a full content OS.</p>
+        </div>
+
+        <div class="future-list">
+          <span>Subscribers table</span>
+          <span>Comment sentiment tracking</span>
+          <span>Trending keyword database</span>
+          <span>Automation with Python</span>
+          <span>Content prediction workflows</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
